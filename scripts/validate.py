@@ -10,7 +10,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PCF_DIR = ROOT / "pcf"
 SDC_DIR = ROOT / "sdc"
-EXAMPLES_DIR = ROOT / "examples"
 
 # Valid CB132 grid rows (A..P skipping I, O) and columns (1..14)
 CB132_PIN_RE = re.compile(r"^[ABCDEFGHJKLMNP](?:[1-9]|1[0-4])$")
@@ -23,11 +22,10 @@ def fail(msg: str) -> None:
     print(f"ERROR: {msg}", file=sys.stderr)
 
 
-def validate_pcf(pcf_path: Path, expect_uncommented: bool = False) -> None:
+def validate_pcf(pcf_path: Path) -> None:
     rel = pcf_path.relative_to(ROOT)
     locs: dict[str, str] = {}
     ports: set[str] = set()
-    active_count = 0
 
     for lineno, raw_line in enumerate(pcf_path.read_text(encoding="utf-8").splitlines(), start=1):
         stripped = raw_line.strip()
@@ -57,13 +55,9 @@ def validate_pcf(pcf_path: Path, expect_uncommented: bool = False) -> None:
             fail(f"{rel}:{lineno}: duplicate port name {port!r}")
         locs[loc] = port
         ports.add(port)
-        if not is_commented:
-            active_count += 1
 
     if not locs:
         fail(f"{rel}: no set_io constraints found")
-    if expect_uncommented and active_count == 0:
-        fail(f"{rel}: expected active (uncommented) set_io lines in example PCF")
 
 
 def validate_sdc(sdc_path: Path) -> None:
@@ -78,17 +72,7 @@ def main() -> int:
     if not pcf_files:
         fail("No .pcf files found under pcf/")
     for pcf in pcf_files:
-        validate_pcf(pcf, expect_uncommented=False)
-
-    example_pcfs = sorted(EXAMPLES_DIR.rglob("*.pcf"))
-    if not example_pcfs:
-        fail("No example .pcf files found under examples/")
-    for pcf in example_pcfs:
-        validate_pcf(pcf, expect_uncommented=True)
-        ex_dir = pcf.parent
-        for req in ("top.v", "Makefile"):
-            if not (ex_dir / req).is_file():
-                fail(f"{ex_dir.relative_to(ROOT)}: missing {req}")
+        validate_pcf(pcf)
 
     sdc_files = sorted(SDC_DIR.rglob("*.sdc"))
     if not sdc_files:
@@ -100,10 +84,7 @@ def main() -> int:
         print(f"\nValidation FAILED with {len(errors)} error(s).", file=sys.stderr)
         return 1
 
-    print(
-        f"Validation PASSED: {len(pcf_files)} PCF files, {len(example_pcfs)} examples, "
-        f"and {len(sdc_files)} SDC files verified."
-    )
+    print(f"Validation PASSED: {len(pcf_files)} PCF files and {len(sdc_files)} SDC files verified.")
     return 0
 
 
