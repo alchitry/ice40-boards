@@ -1,0 +1,117 @@
+# Master PCF constraint file for the Alchitry Cu V2 (iCE40HX8K-CB132)
+#
+# Compatible with both nextpnr-ice40 (Project IceStorm) and Lattice iCEcube2.
+# Uncomment the pins used in your top-level module and rename ports as needed.
+# All IO banks (Banks 0-3) operate at 3.3V (LVCMOS33).
+#
+# Note: For timing constraints, pass `--freq 100` to nextpnr-ice40 or add
+#       sdc/alchitry_cu.sdc in Lattice iCEcube2.
+
+# 100 MHz System Clock
+# set_io clk P7   # CLOCK, Bank 2
+
+# Reset Button (Active Low)
+# set_io rst_n P8   # RESET, Bank 2
+
+# Onboard LEDs
+# set_io led[0] J11  # LED0, Bank 1
+# set_io led[1] K11  # LED1, Bank 1
+# set_io led[2] G12  # LED2, Bank 1
+# set_io led[3] H12  # LED3, Bank 1
+# set_io led[4] K14  # LED4, Bank 1
+# set_io led[5] J12  # LED5, Bank 1
+# set_io led[6] L14  # LED6, Bank 1
+# set_io led[7] K12  # LED7, Bank 1
+
+# USB-UART Bridge
+# set_io usb_rx P14  # FTDI -> FPGA, Bank 1
+# set_io usb_tx M9   # FPGA -> FTDI, Bank 2
+
+# Onboard SPI Configuration Flash
+# set_io spi_mosi M11  # SPI_MOSI, Bank 2
+# set_io spi_miso P11  # SPI_MISO, Bank 2
+# set_io spi_sck P12  # SPI_SCK, Bank 2
+# set_io spi_ss P13  # SPI_SS, Bank 2
+
+# Bank A Header
+# set_io bank_a3 C1   # A3, Bank 3
+# set_io bank_a4 H3   # A4, Bank 3
+# set_io bank_a5 D3   # A5, Bank 3
+# set_io bank_a6 J1   # A6, Bank 3
+# set_io bank_a9 B1   # A9, Bank 3
+# set_io bank_a10 G3   # A10, Bank 3
+# set_io bank_a11 A1   # A11, Bank 0
+# set_io bank_a12 F3   # A12, Bank 3
+# set_io bank_a15 D4   # A15, Bank 3
+# set_io bank_a16 F4   # A16, Bank 3
+# set_io bank_a17 A2   # A17, Bank 0
+# set_io bank_a18 E1   # A18, Bank 3
+# set_io bank_a21 C3   # A21, Bank 3
+# set_io bank_a22 E4   # A22, Bank 3
+# set_io bank_a23 A3   # A23, Bank 0
+# set_io bank_a24 D1   # A24, Bank 3
+# set_io bank_a27 C4   # A27, Bank 0
+# set_io bank_a28 H4   # A28, Bank 3
+# set_io bank_a29 A4   # A29, Bank 0
+# set_io bank_a30 G4   # A30, Bank 3
+# set_io bank_a33 C5   # A33, Bank 0
+# set_io bank_a34 D5   # A34, Bank 0
+# set_io bank_a35 A5   # A35, Bank 0
+# set_io bank_a36 D6   # A36, Bank 0
+# set_io bank_a39 C6   # A39, Bank 0
+# set_io bank_a40 D7   # A40, Bank 0
+# set_io bank_a41 A6   # A41, Bank 0
+# set_io bank_a42 H1   # A42, Bank 3
+# set_io bank_a45 C7   # A45, Bank 0
+# set_io bank_a46 D9   # A46, Bank 0
+# set_io bank_a47 A7   # A47, Bank 0
+# set_io bank_a48 G1   # A48, Bank 3
+# set_io bank_a51 A10  # A51, Bank 0
+# set_io bank_a52 D10  # A52, Bank 0
+# set_io bank_a53 C9   # A53, Bank 0
+# set_io bank_a54 D11  # A54, Bank 0
+# set_io bank_a57 A11  # A57, Bank 0
+# set_io bank_a58 E11  # A58, Bank 1
+# set_io bank_a59 C10  # A59, Bank 0
+# set_io bank_a60 F11  # A60, Bank 1
+# set_io bank_a63 A12  # A63, Bank 0
+# set_io bank_a64 G11  # A64, Bank 1
+# set_io bank_a65 C11  # A65, Bank 0
+# set_io bank_a66 H11  # A66, Bank 1
+# set_io bank_a69 C12  # A69, Bank 0
+# set_io bank_a70 E12  # A70, Bank 1
+# set_io bank_a71 B14  # A71, Bank 1
+# set_io bank_a72 D14  # A72, Bank 1
+# set_io bank_a75 D12  # A75, Bank 1
+# set_io bank_a76 F12  # A76, Bank 1
+# set_io bank_a77 C14  # A77, Bank 1
+# set_io bank_a78 E14  # A78, Bank 1
+
+# Bank B Header
+# set_io bank_b3 L1   # B3, Bank 3
+# set_io bank_b4 P2   # B4, Bank 2
+# set_io bank_b5 J3   # B5, Bank 3
+# set_io bank_b6 L4   # B6, Bank 2
+# set_io bank_b9 M1   # B9, Bank 3
+# set_io bank_b10 P3   # B10, Bank 2
+# set_io bank_b11 K3   # B11, Bank 3
+# set_io bank_b12 M4   # B12, Bank 2
+# set_io bank_b15 N1   # B15, Bank 3
+# set_io bank_b16 P4   # B16, Bank 2
+# set_io bank_b17 P1   # B17, Bank 3
+# set_io bank_b18 M6   # B18, Bank 2
+# set_io bank_b21 M3   # B21, Bank 2
+# set_io bank_b22 P5   # B22, Bank 2
+# set_io bank_b23 K4   # B23, Bank 3
+# set_io bank_b24 M7   # B24, Bank 2
+# set_io bank_b27 L5   # B27, Bank 2
+# set_io bank_b28 P9   # B28, Bank 2
+# set_io bank_b29 L6   # B29, Bank 2
+# set_io bank_b30 M12  # B30, Bank 1
+# set_io bank_b33 N14  # B33, Bank 1
+# set_io bank_b34 L9   # B34, Bank 2
+# set_io bank_b35 L12  # B35, Bank 1
+# set_io bank_b36 P10  # B36, Bank 2
+# set_io bank_b39 L8   # B39, Bank 2
+# set_io bank_b41 G14  # B41, Bank 1
+# set_io bank_b42 F14  # B42, Bank 1

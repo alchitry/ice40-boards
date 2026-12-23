@@ -1,0 +1,28 @@
+# Alchitry Ft V1 Element PCF Constraints for Alchitry Cu (iCE40HX8K-CB132)
+# Generated from Alchitry Labs element pinout definitions.
+# Uncomment the signals you use or combine with your board PCF.
+
+# set_io ft_clk F11  # B33, Bank 1
+# set_io ft_rxf C5   # A28, Bank 0
+# set_io ft_txe A5   # A27, Bank 0
+# set_io ft_data[0] J12  # B24, Bank 1
+# set_io ft_data[1] H12  # B23, Bank 1
+# set_io ft_data[2] G14  # B21, Bank 1
+# set_io ft_data[3] F14  # B20, Bank 1
+# set_io ft_data[4] E12  # B18, Bank 1
+# set_io ft_data[5] E14  # B17, Bank 1
+# set_io ft_data[6] D14  # B15, Bank 1
+# set_io ft_data[7] C14  # B14, Bank 1
+# set_io ft_data[8] H11  # B27, Bank 1
+# set_io ft_data[9] G11  # B28, Bank 1
+# set_io ft_data[10] G12  # B30, Bank 1
+# set_io ft_data[11] F12  # B31, Bank 1
+# set_io ft_data[12] D12  # B36, Bank 1
+# set_io ft_data[13] D11  # B37, Bank 0
+# set_io ft_data[14] A2   # A21, Bank 0
+# set_io ft_data[15] A1   # A20, Bank 0
+# set_io ft_be[0] C3   # A18, Bank 3
+# set_io ft_be[1] D3   # A17, Bank 3
+# set_io ft_rd C4   # A31, Bank 0
+# set_io ft_wr D5   # A30, Bank 0
+# set_io ft_oe E11  # B34, Bank 1
